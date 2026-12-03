@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kutubxona boshqaruv tizimi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="authSection" class="auth-container">
+        <div class="auth-box">
+            <h2 data-i18n="welcome">📚 Kutubxonaga xush kelibsiz!</h2>
+            <p data-i18n="loginInfo">Tizimdan foydalanish uchun hisobingizga kiring.</p>
+
+            <h3 data-i18n="loginTitle">Tizimga kirish</h3>
+            <input id="loginUsername" data-i18n-placeholder="username" placeholder="Foydalanuvchi nomi">
+
+            <div class="password-field">
+                <input id="loginPassword" type="password" data-i18n-placeholder="password" placeholder="Parol">
+                <button type="button" class="toggle-password" data-target="loginPassword">👁</button>
+            </div>
+
+            <button id="loginButton" data-i18n="login">Kirish</button>
+
+            <hr>
+
+            <h3 data-i18n="registerTitle">Ro'yxatdan o'tish</h3>
+            <input id="registerUsername" data-i18n-placeholder="newUsername" placeholder="Yangi foydalanuvchi nomi">
+
+            <div class="password-field">
+                <input id="registerPassword" type="password" data-i18n-placeholder="newPassword" placeholder="Yangi parol">
+                <button type="button" class="toggle-password" data-target="registerPassword">👁</button>
+            </div>
+
+            <button id="registerButton" data-i18n="register">Ro'yxatdan o'tish</button>
+            <p id="authMessage"></p>
+        </div>
+    </div>
+
+    <header id="siteHeader" class="hidden">
+        <div class="header-title">
+            <h1>📚 Library Management System</h1>
+            <p data-i18n="subtitle">Kutubxona kitoblarini boshqarish tizimi</p>
+        </div>
+
+        <div class="header-controls">
+            <select id="languageSelect" aria-label="Tilni tanlash">
+                <option value="uz">🇺🇿 O‘zbekcha</option>
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="en">🇬🇧 English</option>
+            </select>
+
+            <div class="profile-card">
+                <div class="profile-avatar" id="profileAvatar">👤</div>
+                <div class="profile-details">
+                    <span class="profile-label" data-i18n="hello">Xush kelibsiz!</span>
+                    <strong id="profileUsername">Mehmon</strong>
+                    <span id="profileRole" class="profile-role">Foydalanuvchi</span>
+                </div>
+                <button id="logoutButton" data-i18n="logout">↪ Chiqish</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="mainContent" class="hidden">
+
+        <section id="adminPanel" class="admin-panel hidden">
+            <h2 data-i18n="adminPanel">⚙️ Admin paneli</h2>
+
+            <div class="statistics">
+                <div class="stat-card">
+                    <h3 data-i18n="totalBooks">Jami kitoblar</h3>
+                    <p id="adminBookCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3 data-i18n="users">Foydalanuvchilar</h3>
+                    <p id="adminUserCount">0</p>
+                </div>
+            </div>
+
+            <h3 data-i18n="registeredUsers">Ro'yxatdan o'tgan foydalanuvchilar</h3>
+            <ul id="adminUserList"></ul>
+
+            <h3 data-i18n="bookRequests">📚 Kitob olish so'rovlari</h3>
+            <div id="adminRentalRequests"></div>
+        </section>
+
+        <section class="container">
+            <h2 data-i18n="bookListTitle">Kitoblar ro'yxati</h2>
+
+            <div class="search-wrapper">
+                <input id="searchInput"
+                    data-i18n-placeholder="searchPlaceholder"
+                    placeholder="Kitob nomi yoki muallifini qidiring..."
+                    autocomplete="off">
+                <div id="searchSuggestions" class="search-suggestions hidden"></div>
+            </div>
+
+            <select id="genreFilter" aria-label="Janrni tanlash">
+                <option value="" data-i18n="allGenres">Barcha janrlar</option>
+                <option value="Roman">Roman</option>
+                <option value="Sarguzasht">Sarguzasht</option>
+                <option value="Tarixiy">Tarixiy</option>
+                <option value="Ilmiy">Ilmiy</option>
+            </select>
+
+            <div class="statistics">
+                <div class="stat-card">
+                    <h3 data-i18n="totalBooks">Jami kitoblar</h3>
+                    <p id="totalBooks">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3 data-i18n="genresCount">Janrlar soni</h3>
+                    <p id="totalGenres">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3 data-i18n="authorsCount">Mualliflar soni</h3>
+                    <p id="totalAuthors">0</p>
+                </div>
+            </div>
+
+            <section id="addBookSection" class="add-book-section hidden">
+                <h3 data-i18n="addBookTitle">➕ Yangi kitob qo'shish</h3>
+
+                <input id="bookName" data-i18n-placeholder="bookName" placeholder="Kitob nomi">
+                <input id="authorName" data-i18n-placeholder="author" placeholder="Muallif">
+                <input id="bookGenre" data-i18n-placeholder="genre" placeholder="Janri">
+
+                <textarea id="bookDescription" rows="4"
+                    data-i18n-placeholder="description"
+                    placeholder="Kitob haqida qisqacha ma'lumot..."></textarea>
+
+                <label for="bookImage" data-i18n="bookCover">Kitob muqovasi:</label>
+                <input type="file" id="bookImage" accept="image/*">
+
+                <button id="addButton" data-i18n="addBook">Kitob qo'shish</button>
+            </section>
+
+            <section class="favorites-section">
+                <h2 data-i18n="favorites">❤️ Sevimli kitoblarim</h2>
+                <div id="favoriteList"></div>
+            </section>
+
+            <section class="my-rentals-section">
+                <h2 data-i18n="myRequests">📖 Kitob olish so'rovlarim</h2>
+                <div id="myRentalRequests"></div>
+            </section>
+
+            <h3 data-i18n="availableBooks">Mavjud kitoblar</h3>
+            <div id="bookList"></div>
+        </section>
+    </main>
+
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div id="modalBookInfo"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <footer>
+        <p data-i18n="footer">© 2026 Kutubxona boshqaruv tizimi</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
